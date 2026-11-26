@@ -1,23 +1,36 @@
+import java.io.File
+
 fun main() {
-    val matriz = arrayOf(
-        intArrayOf(10, 0, 5),
-        intArrayOf(0, 8, 0),
-        intArrayOf(3, 7, 0)
-    )
+    val arquivo = File("estoque_galpao.txt")
+    val linhas = arquivo.readLines().map { it.trim() }.filter { it.isNotEmpty() }
+    val grade = Array(3) { IntArray(4) }
 
-    var somaPositivos = 0
+    for (i in 0 until 3) {
+        val valores = linhas[i].split(",").map { it.trim().toInt() }
+        for (j in 0 until 4) {
+            grade[i][j] = valores[j]
+        }
+    }
 
-    for (i in matriz.indices) {
-        for (j in matriz[i].indices) {
-            val valor = matriz[i][j]
-            if (valor == 0) {
+    var rupturaEncontrada = false
+
+    auditoria@ for (i in 0 until 3) {
+        for (j in 0 until 4) {
+            val qtd = grade[i][j]
+
+            if (qtd == -1) {
                 continue
             }
-            if (valor > 0) {
-                somaPositivos += valor
+
+            if (qtd == 0) {
+                println("ALERTA CRÍTICO: Ruptura de estoque na linha $i, coluna $j!")
+                rupturaEncontrada = true
+                break@auditoria
             }
         }
     }
 
-    println("Soma dos valores maiores que zero: $somaPositivos")
+    if (!rupturaEncontrada) {
+        println("Auditoria concluída sem rupturas críticas de estoque.")
+    }
 }

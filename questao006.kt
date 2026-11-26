@@ -1,15 +1,19 @@
-fun main() {
-    val matriz = arrayOf(
-        intArrayOf(1, 2, 3, 4),
-        intArrayOf(5, 6, 7, 8),
-        intArrayOf(9, 10, 11, 12)
-    )
+import java.io.File
 
-    for (i in matriz.indices) {
-        var somaLinha = 0
-        for (j in matriz[i].indices) {
-            somaLinha += matriz[i][j]
+fun main() {
+    val origem = File("senhas.txt")
+    val destino = File("senhas_aprovadas.txt")
+
+    // Limpa ou cria o arquivo de destino antes de gravar as válidas
+    destino.writeText("")
+
+    origem.forEachLine { senha ->
+        val limpa = senha.trim()
+        if (limpa.length < 6) {
+            return@forEachLine // Equivale ao continue dentro do forEachLine
         }
-        println("Soma da linha $i: $somaLinha")
+        destino.appendText("$limpa${System.lineSeparator()}")
     }
+
+    println("Validação concluída. Senhas válidas salvas em senhas_aprovadas.txt.")
 }

@@ -1,20 +1,14 @@
+import java.io.File
+
 fun main() {
-    val original = arrayOf(
-        intArrayOf(1, 2, 3),
-        intArrayOf(4, 5, 6)
-    )
+    val turmaA = File("turma_a.txt").readLines().map { it.trim() }.filter { it.isNotEmpty() }
+    val turmaB = File("turma_b.txt").readLines().map { it.trim() }.filter { it.isNotEmpty() }
 
-    val transposta = Array(3) { IntArray(2) }
+    val todosAlunos = (turmaA + turmaB).sortedWith(String.CASE_INSENSITIVE_ORDER)
 
-    for (i in 0 until 2) {
-        for (j in 0 until 3) {
-            transposta[j][i] = original[i][j]
-        }
-    }
+    val listaGeral = File("lista_geral.txt")
+    listaGeral.writeText(todosAlunos.joinToString(System.lineSeparator()) + System.lineSeparator())
 
-    println("Matriz Original (2x3):")
-    for (linha in original) println(linha.joinToString(" "))
-
-    println("\nMatriz Transposta (3x2):")
-    for (linha in transposta) println(linha.joinToString(" "))
+    println("Lista geral gerada em ordem alfabética:")
+    todosAlunos.forEach { println(it) }
 }

@@ -1,18 +1,15 @@
+import java.io.File
+
 fun main() {
-    val temperaturas = doubleArrayOf(28.5, 31.0, 29.8, 33.2, 30.0, 27.4, 32.1)
-    var soma = 0.0
+    val poema = File("poema.txt")
 
-    for (temp in temperaturas) {
-        soma += temp
-    }
+    if (poema.exists()) {
+        val linhas = poema.readLines()
+        val totalCaracteres = linhas.sumOf { it.length }
 
-    val media = soma / temperaturas.size
-    println("Média geral: %.2f°C".format(media))
-    println("Dias (índices) acima da média:")
-
-    for (i in temperaturas.indices) {
-        if (temperaturas[i] > media) {
-            println("Dia $i -> ${temperaturas[i]}°C")
-        }
+        println("Total de linhas: ${linhas.size}")
+        println("Total de caracteres (sem quebras de linha): $totalCaracteres")
+    } else {
+        println("O arquivo poema.txt não foi encontrado.")
     }
 }

@@ -1,11 +1,17 @@
-fun main() {
-    val codigos = arrayOf("TX-101", "TX-205", "TX-309", "TX-412", "TX-550")
-    val alvo = "TX-309"
+import java.io.File
 
-    for (i in codigos.indices) {
-        if (codigos[i] == alvo) {
-            println("Código $alvo encontrado na posição (índice): $i")
-            break
-        }
+fun main() {
+    val logFile = File("sistema.log")
+    val eventos = arrayOf(
+        "Sistema iniciado",
+        "Usuário logado",
+        "Backup concluído",
+        "Sistema encerrado"
+    )
+
+    for (evento in eventos) {
+        logFile.appendText("$evento${System.lineSeparator()}")
     }
+
+    println("Eventos adicionados ao arquivo sistema.log com sucesso!")
 }

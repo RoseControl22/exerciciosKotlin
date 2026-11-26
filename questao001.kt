@@ -1,16 +1,13 @@
+import java.io.File
+
 fun main() {
-    val numeros = intArrayOf(10, 20, 30, 40, 50, 60)
-    var inicio = 0
-    var fim = numeros.size - 1
+    val arquivo = File("diario.txt")
 
-    while (inicio < fim) {
-        val temp = numeros[inicio]
-        numeros[inicio] = numeros[fim]
-        numeros[fim] = temp
+    print("Escreva uma frase sobre o seu dia: ")
+    val frase = readln()
 
-        inicio++
-        fim--
-    }
+    arquivo.writeText(frase + System.lineSeparator())
 
-    println("Vetor invertido: ${numeros.joinToString(", ")}")
+    println("\nConteúdo gravado em diario.txt:")
+    println(arquivo.readText())
 }

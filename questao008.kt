@@ -1,23 +1,26 @@
+import java.io.File
+import java.util.Locale
+
 fun main() {
-    val matriz = arrayOf(
-        intArrayOf(2, 4, 6, 8),
-        intArrayOf(1, 3, 5, 7),
-        intArrayOf(9, 8, 7, 6),
-        intArrayOf(5, 4, 3, 2)
-    )
+    val nomes = arrayOf("Ana", "Bruno", "Carla", "Diego")
+    val notas = Array(4) { DoubleArray(3) }
 
-    var somaDiagonalPrincipal = 0
+    notas[0] = doubleArrayOf(8.0, 7.5, 8.5)
+    notas[1] = doubleArrayOf(5.0, 6.0, 5.5)
+    notas[2] = doubleArrayOf(9.0, 8.5, 9.5)
+    notas[3] = doubleArrayOf(7.0, 7.0, 7.0)
 
-    println("Matriz 4x4:")
-    for (i in matriz.indices) {
-        for (j in matriz[i].indices) {
-            print("${matriz[i][j]}\t")
-            if (i == j) {
-                somaDiagonalPrincipal += matriz[i][j]
-            }
-        }
-        println()
+    val relatorio = StringBuilder()
+
+    for (i in nomes.indices) {
+        val media = notas[i].average()
+        val situacao = if (media >= 7.0) "Aprovado" else "Reprovado"
+        val mediaFormatada = String.format(Locale.US, "%.1f", media)
+
+        relatorio.appendLine("Aluno: ${nomes[i]} | Média: $mediaFormatada | Situação: $situacao")
     }
 
-    println("\nSoma da Diagonal Principal: $somaDiagonalPrincipal")
+    File("boletim_final.txt").writeText(relatorio.toString())
+    println("Boletim salvo em boletim_final.txt:\n")
+    println(relatorio.toString())
 }
